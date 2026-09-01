@@ -23,7 +23,7 @@ export function initRepos() {
   for (let {name, url, fallbackUrl} of repos) {
     const directory = path.join(repoPath, name)
     const tools = new GitTools(directory, url, {
-      strictMode: false,
+      strictMode: true,
       immediateClone: true,
       fallbackUrl: fallbackUrl
     })
