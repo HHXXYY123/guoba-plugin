@@ -1,0 +1,46 @@
+name: Sync from upstream
+
+on:
+  schedule:
+    # GitHub Actions 使用 UTC；每小时第 37 分钟检查一次
+    - cron: "37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-guoba-plugin-from-upstream
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: master
+
+      - name: Fetch and merge upstream master
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/guoba-yunzai/guoba-plugin.git
+          git fetch --prune upstream master
+
+          # 上游没有新提交时不产生空提交
+          if git merge-base --is-ancestor upstream/master HEAD; then
+            echo "上游没有新的提交"
+            exit 0
+          fi
+
+          # 普通合并保留本 fork 的资源链接改动；若同一处发生冲突，
+          # 工作流失败而不强行覆盖，等待人工处理。
+          git merge --no-edit --no-ff upstream/master -m "chore: sync from upstream"
+          git push origin HEAD:master

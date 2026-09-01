@@ -41,8 +41,8 @@ export async function parsePluginsIndexByLocal() {
  */
 export async function parsePluginsIndexByRaw() {
   let urls = [
-    // gitee 主地址
-    'https://gitee.com/yhArcadia/Yunzai-Bot-plugins-index/raw/main/README.md',
+    // GitHub 主地址
+    'https://raw.githubusercontent.com/yhArcadia/Yunzai-Bot-plugins-index/main/README.md',
     // github 备用地址
     'https://raw.githubusercontent.com/yhArcadia/Yunzai-Bot-plugins-index/main/README.md',
     // oss 备用地址（不定时同步）

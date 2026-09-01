@@ -199,7 +199,7 @@ export class GuobaUpdate extends plugin {
    * }[]>}
    */
   async getRemoteVersion() {
-    let url = 'https://gitee.com/guoba-yunzai/resources/raw/master/yaml/version.yaml'
+    let url = 'https://raw.githubusercontent.com/HHXXYY123/guoba-resources/master/yaml/version.yaml'
     let response = await fetch(url)
     if (response.status !== 200) {
       logger.warn(`[Guoba] 获取最新版本信息失败，status: ${response.status}`)
